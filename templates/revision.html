@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card">
+  <h2 class="section-title"><span class="eyebrow-inline">Spaced Repetition</span>Revision Queue</h2>
+  {% if not items %}
+    <div class="empty">Complete topics in Subjects to add them here for spaced revision.</div>
+  {% else %}
+    {% for r in items %}
+    <div class="revision-item {{ 'due' if r.due }}">
+      <div>
+        <div style="font-size:13.5px;">{{ r.label }}</div>
+        <div class="mono" style="font-size:11px;color:var(--slate);margin-top:3px;">
+          {{ 'Due today' if r.due else 'Due ' + fmt_date(r.next_date) }}
+        </div>
+      </div>
+      <form method="post" action="{{ url_for('mark_revised', item_id=r.id) }}">
+        <button class="btn-ghost" type="submit">Mark revised</button>
+      </form>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+{% endblock %}

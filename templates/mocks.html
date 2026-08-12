@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="grid-2">
+  <div class="card">
+    <h2 class="section-title"><span class="eyebrow-inline">New Entry</span>Log a Mock Test</h2>
+    <form method="post">
+      <div class="grid-2">
+        <div class="field"><label>Date</label><input type="date" name="date" value="{{ today }}"></div>
+        <div class="field"><label>Total score</label><input type="number" step="0.5" name="total_score" placeholder="/ 120" required></div>
+      </div>
+      <div class="field"><label>Accuracy %</label><input type="number" step="0.1" name="accuracy" placeholder="optional"></div>
+      <label style="margin-top:4px;">Section-wise scores</label>
+      <div class="grid-2">
+        {% for s in subjects %}
+        <div class="field"><label style="text-transform:none;letter-spacing:0;">{{ s.name }}</label>
+          <input type="number" step="0.5" name="{{ s.id }}" placeholder="/ {{ s.max }}">
+        </div>
+        {% endfor %}
+      </div>
+      <button class="btn-primary" type="submit">Save mock test</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="eyebrow-inline">Latest Result</span>Section Breakdown</h2>
+    {% if section_chart %}
+      <img class="chart-img" src="{{ url_for('static', filename=section_chart) }}" alt="Section breakdown chart">
+    {% else %}
+      <div class="empty">No mock tests logged yet.</div>
+    {% endif %}
+
+    <div style="margin-top:18px;max-height:240px;overflow-y:auto;">
+      <table>
+        <thead><tr><th>Date</th><th>Score</th><th>Accuracy</th></tr></thead>
+        <tbody>
+          {% for m in mocks %}
+          <tr><td>{{ fmt_date(m.date) }}</td><td class="mono">{{ m.total_score }}</td><td class="mono">{{ m.accuracy if m.accuracy is not none else '—' }}</td></tr>
+          {% else %}
+          <tr><td colspan="3" class="empty">No entries yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

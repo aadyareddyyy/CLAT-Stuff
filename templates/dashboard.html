@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="grid-4">
+  <div class="card stat"><div class="num">{{ overall_pct }}%</div><div class="label">Syllabus covered &middot; {{ done_topics }}/{{ total_topics }}</div></div>
+  <div class="card stat"><div class="num">{{ latest_mock.total_score | round(1) if latest_mock else '—' }}</div><div class="label">Latest mock score</div></div>
+  <div class="card stat"><div class="num">{{ today_hours }}h</div><div class="label">Studied today</div></div>
+  <div class="card stat"><div class="num">{{ due_revisions }}</div><div class="label">Revisions due</div></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2 class="section-title"><span class="eyebrow-inline">Examination</span>Hearing Date</h2>
+    {% if not exam_date %}
+      <form method="post" action="{{ url_for('set_exam_date') }}">
+        <div class="field"><label>Set your CLAT exam date</label><input type="date" name="exam_date"></div>
+        <button class="btn-primary" type="submit">Save date</button>
+      </form>
+    {% else %}
+      <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div class="seal"><span class="n">{{ days_left if days_left and days_left >= 0 else 0 }}</span><span class="t">Days To Go</span></div>
+        <div style="font-size:13px;color:var(--slate);">
+          Exam date: {{ fmt_date(exam_date) }}<br>
+          <form method="post" action="{{ url_for('set_exam_date') }}" style="margin-top:8px;">
+            <input type="hidden" name="exam_date" value="">
+            <button class="btn-ghost" type="submit">Change date</button>
+          </form>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="eyebrow-inline">Performance</span>Score Trend</h2>
+    {% if trend_chart %}
+      <img class="chart-img" src="{{ url_for('static', filename=trend_chart) }}" alt="Score trend chart">
+    {% else %}
+      <div class="empty">Log a mock test to see your trend.</div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}

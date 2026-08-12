@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="login-wrap">
+  <div class="card">
+    <div class="eyebrow" style="text-transform:uppercase;letter-spacing:2px;font-size:10.5px;color:var(--maroon);font-weight:600;margin-bottom:8px;">CLAT Preparation Docket</div>
+    <h1 class="serif" style="font-size:22px;margin:0 0 18px;">Open your progress card</h1>
+    <form method="post">
+      <div class="field">
+        <label>Profile name</label>
+        <input name="name" placeholder="e.g. ananya" autofocus>
+      </div>
+      <button class="btn-primary" style="width:100%;" type="submit">Enter</button>
+    </form>
+    <p class="note">Your progress is stored on this server under this profile name — there's no password, so pick a name only you'd guess if others might use this site.</p>
+  </div>
+</div>
+{% endblock %}
